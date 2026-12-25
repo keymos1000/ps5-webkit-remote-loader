@@ -30,8 +30,8 @@
 
 INCASSET(param_json, INSTALLER_PARAM_JSON);
 INCASSET(icon0_png, INSTALLER_ICON0_PNG);
-INCASSET(pic0_dds, INSTALLER_PIC0_DDS);
-INCASSET(pic1_dds, INSTALLER_PIC1_DDS);
+INCASSET(pic0_dds, "installer/assets/pic0.dds");
+INCASSET(pic1_dds, "installer/assets/pic1.dds");
 
 int sceAppInstUtilInitialize(void);
 int sceAppInstUtilTerminate(void);

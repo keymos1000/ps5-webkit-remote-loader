@@ -30,6 +30,8 @@
 
 INCASSET(param_json, INSTALLER_PARAM_JSON);
 INCASSET(icon0_png, INSTALLER_ICON0_PNG);
+INCASSET(pic0_dds, INSTALLER_PIC0_DDS);
+INCASSET(pic1_dds, INSTALLER_PIC1_DDS);
 
 int sceAppInstUtilInitialize(void);
 int sceAppInstUtilTerminate(void);
@@ -131,12 +133,16 @@ int installer_install_app_if_needed(void) {
   char base_dir[256];
   char param_path[256];
   char icon_path[256];
+  char pic0_path[256];
+  char pic1_path[256];
 
   snprintf(base_dir, sizeof(base_dir), "/user/app/%s", title_id);
   snprintf(param_path, sizeof(param_path), "/user/app/%s/sce_sys/param.json",
            title_id);
   snprintf(icon_path, sizeof(icon_path), "/user/app/%s/sce_sys/icon0.png",
            title_id);
+  snprintf(pic0_path, sizeof(pic0_path), "/user/app/%s/sce_sys/pic0.dds", title_id);
+  snprintf(pic1_path, sizeof(pic1_path), "/user/app/%s/sce_sys/pic1.dds", title_id);
 
   int update_needed = 0;
   struct stat st;
@@ -146,6 +152,10 @@ int installer_install_app_if_needed(void) {
     if (needs_update(param_path, param_json, param_json_size))
       update_needed = 1;
     if (needs_update(icon_path, icon0_png, icon0_png_size))
+      update_needed = 1;
+    if (needs_update(pic0_path, pic0_dds, pic0_dds_size))
+      update_needed = 1;
+    if (needs_update(pic1_path, pic1_dds, pic1_dds_size))
       update_needed = 1;
   }
 
@@ -184,6 +194,18 @@ int installer_install_app_if_needed(void) {
 
   if (install_file(icon_path, icon0_png, icon0_png_size)) {
     installer_log(INSTALLER_LOG_PREFIX " Failed to install icon0.png\n");
+    sceAppInstUtilTerminate();
+    return -1;
+  }
+
+  if (install_file(pic0_path, pic0_dds, pic0_dds_size)) {
+    installer_log(INSTALLER_LOG_PREFIX " Failed to install pic0.dds\n");
+    sceAppInstUtilTerminate();
+    return -1;
+  }
+
+  if (install_file(pic1_path, pic1_dds, pic1_dds_size)) {
+    installer_log(INSTALLER_LOG_PREFIX " Failed to install pic1.dds\n");
     sceAppInstUtilTerminate();
     return -1;
   }

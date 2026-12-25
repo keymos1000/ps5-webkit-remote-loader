@@ -33,6 +33,8 @@ FILE_REGISTRY_STAMP := installer/include/.file_registry.stamp
 VERSION_HEADER := installer/include/wkrli_version.h
 
 ICON0 := installer/assets/icon0.png
+PIC0 := installer/assets/pic0.dds
+PIC1 := installer/assets/pic1.dds
 ICON_ICO := installer/assets/icon.ico
 
 CFLAGS  := -Os -Wall -ffunction-sections -fdata-sections $(INCLUDES)
@@ -75,7 +77,7 @@ $(FILE_REGISTRY_STAMP): version icons
 	$(PYTHON) tools/gen_installer_registry.py $(STAGE_DIR) $(FILE_REGISTRY_H) $(FILE_REGISTRY_C)
 	@touch $(FILE_REGISTRY_STAMP)
 
-$(ELF): $(FILE_REGISTRY_H) $(FILE_REGISTRY_C) $(SRCS) $(ICON0) $(wildcard installer/include/*.h) $(INSTALLER_COMMON_HEADERS)
+$(ELF): $(FILE_REGISTRY_H) $(FILE_REGISTRY_C) $(SRCS) $(ICON0) $(PIC0) $(PIC1) $(wildcard installer/include/*.h) $(INSTALLER_COMMON_HEADERS)
 	@echo "Building $(ELF)..."
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $(ELF) $(SRCS) $(FILE_REGISTRY_C) $(LIBS)
 	@echo "Stripping $(ELF)..."
